@@ -5,159 +5,445 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LaunchDesk - Claude Code skills for client website work</title>
 <meta name="description" content="Eight Claude Code skills for freelancers and small agencies: scope, quote, QA, launch, hand over and handle change requests on client website projects.">
+<link rel="canonical" href="https://kioys.github.io/launchdesk/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kioys.github.io/launchdesk/">
+<meta property="og:site_name" content="LaunchDesk">
+<meta property="og:title" content="LaunchDesk - Claude Code skills for client website work">
+<meta property="og:description" content="Eight Claude Code skills for freelancers and small agencies: scope, quote, QA, launch, hand over and handle change requests. $49 one-time.">
+<meta property="og:image" content="https://kioys.github.io/launchdesk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LaunchDesk: eight Claude Code skills for freelancers and small agencies, next to scanner output with a HOLD verdict.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LaunchDesk - Claude Code skills for client website work">
+<meta name="twitter:description" content="Eight Claude Code skills for freelancers and small agencies: scope, quote, QA, launch, hand over and handle change requests. $49 one-time.">
+<meta name="twitter:image" content="https://kioys.github.io/launchdesk/og.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f4a'/%3E%3Cpath d='M10 8v16h12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --text: #1c1b19; --muted: #5d5a54;
-    --line: #e4e0d8; --accent: #1f5f4a; --accent-text: #ffffff; --code-bg: #f1eee8;
-    --hold: #a23b2a; --ship: #1f5f4a;
+    --bg: #f6f3ec; --surface: #fffdf8; --ink: #1b1a17; --muted: #5f5b53;
+    --line: #ddd7ca; --accent: #1f5f4a; --accent-hover: #184c3b; --accent-ink: #ffffff;
+    --spark: #e7a52e; --spark-hover: #f0b447; --spark-ink: #2a1c00; --spark-text: #a5640a; --spark-mark: #f3cf86;
+    --tint: #ebe6da; --hold: #a23b2a; --band: #173f33; --band-ink: #f3f0e8; --band-muted: #b9cfc5;
+    --shadow: 0 1px 2px rgba(40, 34, 20, .06), 0 14px 32px -12px rgba(40, 34, 20, .18);
+    --term-bg: #151614; --term-line: #2c2f2a; --term-ink: #d8d6cf; --term-dim: #8b8982;
+    --term-hold: #f0907e; --term-ship: #7fd1b2;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151614; --surface: #1d1f1c; --text: #ecebe6; --muted: #a5a39c;
-      --line: #30332e; --accent: #7fd1b2; --accent-text: #10201a; --code-bg: #232622;
-      --hold: #f0907e; --ship: #7fd1b2;
+      --bg: #131412; --surface: #1b1d1a; --ink: #ecebe6; --muted: #a5a39c;
+      --line: #2e312c; --accent: #7fd1b2; --accent-hover: #98dcc1; --accent-ink: #10201a;
+      --spark: #f2b84b; --spark-hover: #f7c96f; --spark-text: #f2b84b; --spark-mark: #6b4f12;
+      --tint: #20231f; --hold: #f0907e; --band: #173f33;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -12px rgba(0, 0, 0, .6);
+      --term-bg: #0e0f0d;
     }
   }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 28px 0 0; }
-  .brand { font-weight: 700; letter-spacing: -0.01em; }
-  .hero { padding: 56px 0 40px; }
-  h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 18px; text-wrap: balance; }
-  h2 { font-size: 1.5rem; letter-spacing: -0.015em; margin: 0 0 16px; }
-  p { margin: 0 0 14px; }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
-  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+  ::selection { background: var(--spark); color: var(--spark-ink); }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  code, .mono { font-family: var(--mono); font-size: .9em; }
+  p code, li code, dd code { background: var(--tint); padding: .1em .35em; border-radius: 4px; }
+
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 6px; z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  /* Buttons */
   .btn {
-    display: inline-block; background: var(--accent); color: var(--accent-text);
-    padding: 13px 22px; border-radius: 8px; font-weight: 650; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none;
+    font-weight: 600; padding: .82em 1.3em; border-radius: 8px;
+    transition: background-color .16s ease-out, transform .16s ease-out;
   }
-  .btn:hover { filter: brightness(1.08); }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .note { color: var(--muted); font-size: 0.95rem; }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  .terminal {
-    background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px;
-    padding: 18px 20px; overflow-x: auto;
-    font: 14px/1.65 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
-    white-space: pre; margin: 0;
+  .btn svg { width: 1em; height: 1em; transition: transform .2s var(--ease); }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn:active { transform: scale(.97); }
+  .btn.small { padding: .55em 1em; font-size: .95rem; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav ul { display: flex; align-items: center; gap: 28px; font-size: .97rem; }
+  .nav li a:not(.btn) { text-decoration: none; color: var(--muted); transition: color .16s ease-out; }
+  .nav li a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: clamp(36px, 7vw, 84px) 0 clamp(56px, 8vw, 104px); }
+  h1 {
+    font: 500 clamp(2.6rem, 6.6vw, 5.25rem)/1.02 var(--serif);
+    letter-spacing: -.028em; text-wrap: balance; max-width: 16ch;
   }
-  .hold { color: var(--hold); font-weight: 700; }
-  .dim { color: var(--muted); }
-  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); list-style: none; padding: 0; margin: 0; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
-  .card h3 { margin: 0 0 4px; font: 600 0.95rem/1.4 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
-  .card .when { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
-  .card p:last-child { margin: 0; font-size: 0.98rem; }
-  .steps { padding-left: 1.2em; margin: 0; }
-  .steps li { margin-bottom: 8px; }
-  .price { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; }
-  .amount { font-size: 3rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
-  .price ul { margin: 0; padding-left: 1.2em; }
-  dl { margin: 0; }
-  dt { font-weight: 650; margin-top: 16px; }
-  dd { margin: 4px 0 0; color: var(--muted); }
-  footer { padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
-  code { font: 0.92em ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h1 mark { color: inherit; background: linear-gradient(transparent 58%, var(--spark-mark) 58%, var(--spark-mark) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
+  .hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: clamp(28px, 4.5vw, 56px); }
+  .hero-grid > *, .steps > li, .price-grid > * { min-width: 0; }
+  .lead { font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 34em; }
+  .cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .note { color: var(--muted); font-size: .95rem; }
+  .facts { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .97rem; color: var(--muted); }
+  .facts li { display: flex; gap: 10px; align-items: baseline; }
+  .facts svg { flex: none; width: 14px; height: 14px; color: var(--accent); transform: translateY(2px); }
+
+  /* Terminal */
+  .term { background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .term-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--term-line); font: 500 .8rem/1 var(--mono); color: var(--term-dim); }
+  .seg { display: inline-flex; background: #1f211e; border-radius: 7px; padding: 3px; gap: 2px; }
+  .seg button {
+    font: 500 .8rem/1 var(--mono); color: var(--term-dim); background: none; border: 0;
+    padding: 7px 11px; border-radius: 5px; cursor: pointer; transition: color .16s ease-out, background-color .16s ease-out;
+  }
+  .seg button:hover { color: var(--term-ink); }
+  .seg button[aria-pressed="true"] { background: #33362f; color: #fff; }
+  .seg button:focus-visible { outline-color: var(--term-ship); }
+  .out { padding: 20px 22px 24px; overflow-x: auto; font: 400 .86rem/1.7 var(--mono); min-height: 25.5em; scrollbar-width: thin; scrollbar-color: #3a3d37 transparent; }
+  .out:focus-visible { outline-offset: -4px; outline-color: var(--term-ship); }
+  .out[hidden] { display: none; }
+  .l { display: block; white-space: pre; animation: print .5s var(--ease) both; animation-delay: calc(var(--i) * 55ms + 120ms); }
+  .dim { color: var(--term-dim); }
+  .t-hold { color: var(--term-hold); font-weight: 600; }
+  .t-ship { color: var(--term-ship); font-weight: 600; }
+  .t-head { color: #fff; font-weight: 600; }
+  .t-prompt { color: #f2b84b; }
+  @keyframes print { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+  .term-foot { margin-top: 14px; color: var(--muted); font-size: .95rem; max-width: 44em; }
+
+  /* Sections */
+  section { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--line); }
+  h2 { font: 500 clamp(1.9rem, 3.8vw, 3rem)/1.08 var(--serif); letter-spacing: -.022em; text-wrap: balance; max-width: 20ch; }
+  .sec-head { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 5vw, 64px); align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+  .sec-head p { color: var(--muted); max-width: 38em; }
+
+  /* Skills, in project order */
+  .phase { display: grid; grid-template-columns: 3fr 9fr; gap: clamp(16px, 4vw, 48px); padding: 28px 0; border-top: 1px solid var(--line); }
+  .phase:last-child { padding-bottom: 0; }
+  .phase h3 { font: 500 1.35rem/1.25 var(--serif); letter-spacing: -.01em; position: sticky; top: 24px; align-self: start; }
+  .phase h3::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--spark); margin-right: 10px; transform: translateY(-2px); }
+  .phase h3 span { padding-left: 19px; display: block; font: 400 .95rem/1.5 var(--sans); color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  .skill { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 32px; padding: 16px 14px; margin: 0 -14px; border-radius: 10px; transition: background-color .2s ease-out; }
+  .skill + .skill { margin-top: 2px; }
+  .skill:hover { background: var(--tint); }
+  .skill .name { font: 500 1rem/1.5 var(--mono); color: var(--accent); }
+  .skill .when { color: var(--muted); font-size: .95rem; }
+  .skill:hover .name { color: var(--spark-text); }
+  .skill .name { transition: color .2s ease-out; }
+  .skill p { max-width: 36em; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); counter-reset: step; }
+  .steps li { counter-increment: step; border-top: 2px solid var(--spark); padding-top: 16px; }
+  .steps li::before { content: counter(step); display: block; font: 500 2.6rem/1 var(--serif); color: var(--spark-text); margin-bottom: 14px; font-variant-numeric: lining-nums; }
+  .steps h3 { font: 600 1.05rem/1.4 var(--sans); margin-bottom: 6px; }
+  .steps p { color: var(--muted); }
+  .cmd { margin-top: 14px; background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); border-radius: 8px; padding: 12px 14px; font: 400 .8rem/1.6 var(--mono); overflow-x: auto; white-space: pre; scrollbar-width: thin; scrollbar-color: #3a3d37 transparent; }
+  .after-steps { margin-top: clamp(28px, 4vw, 44px); color: var(--muted); max-width: 46em; }
+
+  /* Price */
+  .price-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .price-grid > div > p { color: var(--muted); margin-top: 16px; max-width: 30em; }
+  .ticket { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: clamp(22px, 3.5vw, 36px); }
+  .amount { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .amount b { font: 500 clamp(3.6rem, 7vw, 5rem)/.95 var(--serif); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+  .amount span { color: var(--muted); }
+  .ticket ul { margin: 24px 0 28px; border-top: 1px solid var(--line); }
+  .ticket li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ticket li svg { flex: none; width: 15px; height: 15px; color: var(--accent); transform: translateY(2px); }
+  .ticket .btn { width: 100%; justify-content: center; padding-block: 1em; }
+  .ticket .note { margin-top: 14px; text-align: center; }
+
+  /* Questions */
+  .faq > div { display: grid; grid-template-columns: 5fr 7fr; gap: 8px clamp(20px, 5vw, 64px); padding: 22px 0; border-top: 1px solid var(--line); }
+  .faq > div:last-child { border-bottom: 1px solid var(--line); }
+  .faq dt { font-weight: 600; font-size: 1.1rem; }
+  .faq dd { color: var(--muted); max-width: 40em; }
+
+  /* Close */
+  .close { background: var(--band); color: var(--band-ink); border-top: 0; }
+  .close .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 64px); align-items: end; }
+  .close h2 { max-width: 17ch; }
+  .close p { color: var(--band-muted); margin-bottom: 22px; max-width: 28em; }
+  .close .btn { background: var(--spark); color: var(--spark-ink); }
+  .close .btn:hover { background: var(--spark-hover); }
+  .close :focus-visible { outline-color: var(--band-ink); }
+
+  footer { padding: 28px 0 44px; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .sec-head, .price-grid, .close .wrap, .faq > div { grid-template-columns: 1fr; }
+    .sec-head { align-items: start; }
+    .phase { grid-template-columns: 1fr; gap: 10px; }
+    .phase h3 { position: static; }
+    .steps { grid-template-columns: 1fr; }
+    .nav li:not(:last-child) { display: none; }
+    .out { min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 1rem; }
+    .skill { grid-template-columns: 1fr; }
+    .cta .btn { width: 100%; justify-content: center; padding-block: 1em; }
+    .out { font-size: .78rem; padding: 16px; }
+    .term-bar > span { display: none; }
+    .term-bar { justify-content: flex-end; padding-left: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .l { animation: none; }
+    .btn, .btn svg, .skill { transition: none; }
+  }
 </style>
 </head>
 <body>
-<header class="wrap"><div class="brand">LaunchDesk</div></header>
+<a class="skip" href="#main">Skip to content</a>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>The unbilled half of a client website, handled in Claude Code.</h1>
-    <p class="lead">Eight skills for freelancers and small agencies. Scope the brief, quote it, check the site before the client sees it, launch it, hand it over, and answer "one more small change" without working for free.</p>
-    <div class="cta-row">
-      <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49</a>
-      <span class="note">One payment. Unlimited client projects.</span>
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="LaunchDesk, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M10 8v16h12" fill="none" stroke="var(--accent-ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      LaunchDesk
+    </a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a class="btn small" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap" id="top">
+    <h1>The <mark>unbilled</mark> half of a client website, handled in <em>Claude Code</em>.</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">Eight skills for freelancers and small agencies. Scope the brief, quote it, check the site before the client sees it, launch it, hand it over, and answer "one more small change" without working for free.</p>
+        <div class="cta">
+          <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <span class="note">One payment. Unlimited client projects.</span>
+        </div>
+        <ul class="facts">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Plain <code>SKILL.md</code> folders you can read and edit</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Reports first, changes nothing unless you ask</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>14-day refund if it does not help</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="term">
+          <div class="term-bar">
+            <span>pre-delivery-qa / scan.mjs</span>
+            <div class="seg" role="group" aria-label="Example scanner output">
+              <button type="button" aria-pressed="true" data-show="out-hold">Before fixes</button>
+              <button type="button" aria-pressed="false" data-show="out-ship">After fixes</button>
+            </div>
+          </div>
+          <div class="out" id="out-hold" tabindex="0" role="region" aria-label="Scanner output with blockers">
+            <span class="l dim" style="--i:0"><span class="t-prompt">$</span> node scan.mjs ./client-site</span>
+            <span class="l" style="--i:1">Scanned 42 files in ./client-site</span>
+            <span class="l" style="--i:2">Automated verdict: <span class="t-hold">HOLD</span>  (blockers: 3, should fix: 4, polish: 1)</span>
+            <span class="l" style="--i:3"> </span>
+            <span class="l t-head" style="--i:4">BLOCKERS</span>
+            <span class="l" style="--i:5">  src/pages/about.html:31  Placeholder text</span>
+            <span class="l dim" style="--i:6">      &lt;p&gt;Lorem ipsum dolor sit amet, consectetur...&lt;/p&gt;</span>
+            <span class="l" style="--i:7">  src/lib/payments.js:4  Test payment key</span>
+            <span class="l" style="--i:8">  src/components/Footer.jsx:18  Example domain or placeholder email</span>
+            <span class="l" style="--i:9"> </span>
+            <span class="l t-head" style="--i:10">SHOULD FIX</span>
+            <span class="l" style="--i:11">  src/pages/index.html:12  Image without alt attribute</span>
+            <span class="l" style="--i:12">  src/components/Nav.jsx:27  Empty link (href="#" or empty)</span>
+            <span class="l dim" style="--i:13">  ...</span>
+          </div>
+          <div class="out" id="out-ship" tabindex="0" role="region" aria-label="Scanner output after fixes" hidden>
+            <span class="l dim" style="--i:0"><span class="t-prompt">$</span> node scan.mjs ./client-site</span>
+            <span class="l" style="--i:1">Scanned 42 files in ./client-site</span>
+            <span class="l" style="--i:2">Automated verdict: <span class="t-ship">SHIP</span>  (blockers: 0, should fix: 0, polish: 0)</span>
+            <span class="l" style="--i:3"> </span>
+            <span class="l" style="--i:4">No automated findings. Manual checks in SKILL.md still apply.</span>
+          </div>
+        </div>
+        <p class="term-foot">The QA skill ships with this scanner. It runs on any project with no setup, and this is its real output format. Claude then reviews what a script cannot: forms, navigation, responsive layout, legal pages, secrets.</p>
+      </div>
     </div>
   </div>
 
-  <section aria-labelledby="demo-h">
-    <h2 id="demo-h">Ask "is this ready to send?" and get a verdict</h2>
-    <p>The QA skill ships with a scanner that runs on any project with no setup. This is its real output format:</p>
-<pre class="terminal" tabindex="0" aria-label="Example scanner output"><span class="dim">$ node scan.mjs ./client-site</span>
-Scanned 42 files in ./client-site
-Automated verdict: <span class="hold">HOLD</span>  (blockers: 3, should fix: 4, polish: 1)
-
-BLOCKERS
-  src/pages/about.html:31  Placeholder text
-      &lt;p&gt;Lorem ipsum dolor sit amet, consectetur...&lt;/p&gt;
-  src/lib/payments.js:4  Test payment key
-  src/components/Footer.jsx:18  Example domain or placeholder email
-
-SHOULD FIX
-  src/pages/index.html:12  Image without alt attribute
-  src/components/Nav.jsx:27  Empty link (href="#" or empty)
-  ...</pre>
-    <p class="note">Claude then reviews what a script cannot: forms, navigation, responsive layout, legal pages, secrets.</p>
-  </section>
-
-  <section aria-labelledby="skills-h">
-    <h2 id="skills-h">What is inside</h2>
-    <ul class="grid">
-      <li class="card"><h3>project-intake</h3><p class="when">A new lead sends a brief</p><p>Stated versus inferred requirements, the hidden scope to raise, risks, and the email with your questions.</p></li>
-      <li class="card"><h3>proposal-builder</h3><p class="when">You need to quote</p><p>A two-page proposal with three options and exclusions, plus an internal file showing hours and effective rate.</p></li>
-      <li class="card"><h3>pre-delivery-qa</h3><p class="when">Before the client sees it</p><p>SHIP or HOLD, with file and line for every blocker. Includes the scanner script.</p></li>
-      <li class="card"><h3>launch-checklist</h3><p class="when">Before going live</p><p>A checklist built from your actual project: DNS, email records, redirects, keys, tracking, rollback.</p></li>
-      <li class="card"><h3>performance-audit</h3><p class="when">"The site is slow"</p><p>Fixes ranked by effect per hour, tied to LCP, CLS and INP. No invented scores.</p></li>
-      <li class="card"><h3>accessibility-audit</h3><p class="when">A WCAG 2.2 AA review</p><p>Each barrier with its success criterion, location, who it affects and the corrected code.</p></li>
-      <li class="card"><h3>client-handoff-doc</h3><p class="when">The project ends</p><p>A plain-language document: how to edit things, where everything lives, what renews and when.</p></li>
-      <li class="card"><h3>change-request-triage</h3><p class="when">"One more small thing"</p><p>Bug, in scope or billable, with the scope line that proves it, an estimate, and the reply drafted.</p></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="how-h">
-    <h2 id="how-h">How it works</h2>
-    <ol class="steps">
-      <li>Download the zip and copy the <code>skills</code> folder into <code>~/.claude/skills</code>. One command, in the README.</li>
-      <li>Open Claude Code in a client project and ask in plain language, or type <code>/pre-delivery-qa</code>.</li>
-      <li>Each skill writes a file you can review and send: an intake, a proposal, a QA report, a checklist, a handoff document.</li>
-    </ol>
-    <p class="note">The skills report first and change nothing unless you ask. They are plain <code>SKILL.md</code> folders you can read and edit.</p>
-  </section>
-
-  <section aria-labelledby="price-h">
-    <h2 id="price-h">Price</h2>
-    <div class="price">
-      <div>
-        <div class="amount">$49</div>
-        <p class="note">one-time, per person or team of up to five</p>
-        <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk</a>
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="skills-h">Eight skills, in the order a project needs them</h2>
+        <p>The skills work in sequence: <code>project-intake</code> writes the file <code>proposal-builder</code> reads, and <code>change-request-triage</code> reads the proposal to decide what is in scope.</p>
       </div>
-      <ul>
-        <li>All eight skills and the scanner script</li>
-        <li>Use on unlimited client projects</li>
-        <li>Updates to this version included</li>
-        <li>14-day refund if it does not help</li>
-      </ul>
+
+      <div class="phase">
+        <h3>Before the work <span>From a brief to a signed quote</span></h3>
+        <ul>
+          <li class="skill">
+            <div><div class="name">/project-intake</div><div class="when">A new lead sends a brief</div></div>
+            <p>Stated versus inferred requirements, the hidden scope to raise, risks, and the email with your questions.</p>
+          </li>
+          <li class="skill">
+            <div><div class="name">/proposal-builder</div><div class="when">You need to quote</div></div>
+            <p>A two-page proposal with three options and exclusions, plus an internal file showing hours and effective rate.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <h3>Before delivery <span>From a finished build to a live site</span></h3>
+        <ul>
+          <li class="skill">
+            <div><div class="name">/pre-delivery-qa</div><div class="when">Before the client sees it</div></div>
+            <p>SHIP or HOLD, with file and line for every blocker. Includes the scanner script.</p>
+          </li>
+          <li class="skill">
+            <div><div class="name">/launch-checklist</div><div class="when">Before going live</div></div>
+            <p>A checklist built from your actual project: DNS, email records, redirects, keys, tracking, rollback.</p>
+          </li>
+          <li class="skill">
+            <div><div class="name">/performance-audit</div><div class="when">"The site is slow"</div></div>
+            <p>Fixes ranked by effect per hour, tied to LCP, CLS and INP. No invented scores.</p>
+          </li>
+          <li class="skill">
+            <div><div class="name">/accessibility-audit</div><div class="when">A WCAG 2.2 AA review</div></div>
+            <p>Each barrier with its success criterion, location, who it affects and the corrected code.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <h3>After delivery <span>From handover to the next request</span></h3>
+        <ul>
+          <li class="skill">
+            <div><div class="name">/client-handoff-doc</div><div class="when">The project ends</div></div>
+            <p>A plain-language document: how to edit things, where everything lives, what renews and when.</p>
+          </li>
+          <li class="skill">
+            <div><div class="name">/change-request-triage</div><div class="when">"One more small thing"</div></div>
+            <p>Bug, in scope or billable, with the scope line that proves it, an estimate, and the reply drafted.</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="faq-h">
-    <h2 id="faq-h">Questions</h2>
-    <dl>
-      <dt>What do I need?</dt>
-      <dd>Claude Code on any plan. Node 18 or newer is optional and only used by the scanner script.</dd>
-      <dt>Does it work with my stack?</dt>
-      <dd>The skills read whatever is in the project: static HTML, React, Next.js, Astro, Vue, Svelte, WordPress themes, Shopify themes, PHP.</dd>
-      <dt>Are the audits a certification?</dt>
-      <dd>No. They are code reviews that tell you what to fix and where. They do not replace a Lighthouse run, a screen-reader test or legal advice.</dd>
-      <dt>Can I change the skills?</dt>
-      <dd>Yes, for your own use. They are text files. Reselling or sharing them is not allowed.</dd>
-      <dt>Is this made by Anthropic?</dt>
-      <dd>No. LaunchDesk is an independent product and is not affiliated with or endorsed by Anthropic.</dd>
-    </dl>
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h">Three steps from zip to first report</h2>
+        <p>You need Claude Code on any plan. Node 18 or newer is optional and only used by the scanner script.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Copy the skills folder</h3>
+          <p>Download the zip and copy <code>skills</code> into <code>~/.claude/skills</code>. One command:</p>
+          <div class="cmd" tabindex="0" role="region" aria-label="Install command for macOS and Linux">mkdir -p ~/.claude/skills &amp;&amp; cp -R skills/* ~/.claude/skills/</div>
+          <p class="note" style="margin-top:8px">The Windows command is in the README.</p>
+        </li>
+        <li>
+          <h3>Ask in a client project</h3>
+          <p>Open Claude Code and ask in plain language, "Is this ready to send to the client?", or type <code>/pre-delivery-qa</code>.</p>
+        </li>
+        <li>
+          <h3>Review the file it writes</h3>
+          <p>Each skill writes a file you can review and send: an intake, a proposal, a QA report, a checklist, a handoff document.</p>
+        </li>
+      </ol>
+      <p class="after-steps">The skills report first and change nothing unless you ask. They are plain <code>SKILL.md</code> folders you can read and edit.</p>
+    </div>
+  </section>
+
+  <section id="price" aria-labelledby="price-h">
+    <div class="wrap price-grid">
+      <div>
+        <h2 id="price-h">One price for every client project</h2>
+        <p>Pay once, per person or team of up to five. Use the skills on as many client projects as you take on.</p>
+      </div>
+      <div class="ticket">
+        <div class="amount"><b>$49</b><span>one-time, per person or team of up to five</span></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>All eight skills and the scanner script</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Use on unlimited client projects</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Updates to this version included</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>14-day refund if it does not help</li>
+        </ul>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <p class="note">Checkout by Polar. The pack is delivered as a zip download.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-h">Questions before you buy</h2>
+      </div>
+      <dl class="faq">
+        <div><dt>What do I need?</dt><dd>Claude Code on any plan. Node 18 or newer is optional and only used by the scanner script.</dd></div>
+        <div><dt>Does it work with my stack?</dt><dd>The skills read whatever is in the project: static HTML, React, Next.js, Astro, Vue, Svelte, WordPress themes, Shopify themes, PHP.</dd></div>
+        <div><dt>Are the audits a certification?</dt><dd>No. They are code reviews that tell you what to fix and where. They do not replace a Lighthouse run, a screen-reader test or legal advice.</dd></div>
+        <div><dt>Can I change the skills?</dt><dd>Yes, for your own use. They are text files. Reselling or sharing them is not allowed.</dd></div>
+        <div><dt>Is this made by Anthropic?</dt><dd>No. LaunchDesk is an independent product and is not affiliated with or endorsed by Anthropic.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Run the QA skill on the site you deliver this week.</h2>
+      <div>
+        <p>$49 once. If it does not help, ask for a refund within 14 days.</p>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p>LaunchDesk is an independent product. Claude and Claude Code are trademarks of Anthropic.</p>
+<footer>
+  <div class="wrap">
+    <p>LaunchDesk is an independent product. Claude and Claude Code are trademarks of Anthropic.</p>
+  </div>
 </footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.seg button');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (o) {
+          var on = o === b;
+          o.setAttribute('aria-pressed', on ? 'true' : 'false');
+          document.getElementById(o.dataset.show).hidden = !on;
+        });
+      });
+    });
+  })();
+</script>
 </body>
 </html>
